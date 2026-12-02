@@ -7,3 +7,6 @@ waste segregation through friendly competition.
  admin    `admin`   Manage users, point rates, view activity logs and user sessions 
  manager  `manager`  Record waste disposals, void wrong records 
  user     `user`     See own points, rank, history 
+
+
+ 

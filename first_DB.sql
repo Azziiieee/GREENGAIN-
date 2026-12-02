@@ -64,3 +64,17 @@ CREATE TABLE disposals (
 -- SEED DATA ------------------------------------------------------------
 INSERT INTO waste_categories (category_name, category_points_per_kg) VALUES
     ('Paper', 5), ('Plastic', 10), ('Metal', 15);
+
+-- GREENGAIN123--------
+INSERT INTO users (user_email, user_username, user_fullname, user_password, user_role) VALUES
+    ('admin@greengain.test',   'admin',   'System Admin',  '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'admin'),
+    ('manager@greengain.test', 'manager', 'Collection Manager', '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'manager'),
+    ('user@greengain.test',    'user',    'Demo User',     '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'user'),
+    
+
+    INSERT INTO disposals (user_id, category_id, disposal_weight, disposal_points, recorded_by) VALUES
+    (3, 1, 2.50, 13, 2), (3, 2, 1.20, 12, 2),
+    (4, 1, 6.00, 30, 2), (4, 2, 4.50, 45, 2), (4, 3, 2.00, 30, 2),
+    (5, 2, 3.00, 30, 2), (5, 3, 1.50, 23, 2),
+    (6, 1, 4.00, 20, 2), (6, 3, 3.00, 45, 2),
+    (7, 1, 1.00,  5, 2);
