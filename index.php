@@ -33,13 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In  GreenGain</title>
+    <title>Sign In | GreenGain</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -51,3 +50,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h3 class="mb-0 text-success fw-bold">GreenGain</h3>
             <small class="text-muted">Trash Management Reward System</small>
         </div>
+
+        <?php if (isset($_GET['timeout'])): ?>
+            <div class="alert alert-warning">Your session timed out. Please sign in again.</div>
+        <?php endif; ?>
+        <?php if (isset($_GET['registered'])): ?>
+            <div class="alert alert-success">Account created. You can sign in now.</div>
+        <?php endif; ?>
+        <?php if ($error !== ''): ?>
+            <div class="alert alert-danger"><?= e($error) ?></div>
+        <?php endif; ?>
+
+        <form method="POST">
+            <?= csrfField() ?>
+            <label class="form-label">Username or Email</label>
+            <input type="text" name="login" class="form-control mb-3" value="<?= e($_POST['login'] ?? '') ?>" required autofocus>
+
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control mb-3" required>
+
+            <button type="submit" class="btn btn-gg w-100">Sign In</button>
+        </form>
+
+        <div class="text-center mt-3 small">
+            <a href="register.php">Create an account</a> &middot;
+            <a href="leaderboard.php">View leaderboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
