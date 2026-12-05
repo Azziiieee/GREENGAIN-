@@ -39,9 +39,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DASHBOARD</title>
+    <title>Sign In  GreenGain</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    
-</body>
-</html>
+<div class="login-wrap">
+    <div class="card login-card p-4">
+        <div class="text-center mb-3">
+            <div style="font-size:2.5rem">&#9851;</div>
+            <h3 class="mb-0 text-success fw-bold">GreenGain</h3>
+            <small class="text-muted">Trash Management Reward System</small>
+        </div>

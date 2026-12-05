@@ -1,3 +1,18 @@
+-- GreenGain: Trash Management Reward System
+-- Run this file once in phpMyAdmin (Import) or: mysql -u root -p < greengain.sql
+
+CREATE DATABASE IF NOT EXISTS greengain
+    DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
+USE greengain;
+
+DROP TABLE IF EXISTS disposals;
+DROP TABLE IF EXISTS waste_categories;
+DROP TABLE IF EXISTS user_sessions;
+DROP TABLE IF EXISTS activity_logs;
+DROP TABLE IF EXISTS users;
+
+-- USERS (from IT34B: admin, manager, user roles)
 CREATE TABLE users (
     user_id        INT AUTO_INCREMENT PRIMARY KEY,
     user_email     VARCHAR(100) NOT NULL,
@@ -11,9 +26,9 @@ CREATE TABLE users (
     UNIQUE KEY uq_user_username (user_username)
 ) ENGINE=InnoDB;
 
-CREATE table activity logs (
-
-     activity_log_id         INT AUTO_INCREMENT PRIMARY KEY,
+-- ACTIVITY LOGS (from IT34B)
+CREATE TABLE activity_logs (
+    activity_log_id         INT AUTO_INCREMENT PRIMARY KEY,
     user_id                 VARCHAR(50)  DEFAULT NULL,
     user_email              VARCHAR(100) DEFAULT NULL,
     activity_log_action     VARCHAR(60)  NOT NULL,
@@ -23,6 +38,7 @@ CREATE table activity logs (
     activity_log_created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+-- USER SESSIONS (from IT34B)
 CREATE TABLE user_sessions (
     session_id            INT AUTO_INCREMENT PRIMARY KEY,
     user_id               INT NOT NULL,
@@ -34,6 +50,7 @@ CREATE TABLE user_sessions (
         REFERENCES users(user_id) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
+-- WASTE TYPE: Plastic only (points per kilogram)
 CREATE TABLE waste_categories (
     category_id            INT AUTO_INCREMENT PRIMARY KEY,
     category_name          VARCHAR(30) NOT NULL UNIQUE,
@@ -41,7 +58,7 @@ CREATE TABLE waste_categories (
     category_created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-
+-- DISPOSALS (from IT30B borrow table: who + what + when + status)
 CREATE TABLE disposals (
     disposal_id         INT AUTO_INCREMENT PRIMARY KEY,
     user_id             INT NOT NULL,
@@ -63,18 +80,17 @@ CREATE TABLE disposals (
 
 -- SEED DATA ------------------------------------------------------------
 INSERT INTO waste_categories (category_name, category_points_per_kg) VALUES
-    ('Paper', 5), ('Plastic', 10), ('Metal', 15);
+    ('Plastic', 10);
 
--- GREENGAIN123--------
+-- Password for ALL demo accounts: greengain123
 INSERT INTO users (user_email, user_username, user_fullname, user_password, user_role) VALUES
     ('admin@greengain.test',   'admin',   'System Admin',  '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'admin'),
     ('manager@greengain.test', 'manager', 'Collection Manager', '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'manager'),
     ('user@greengain.test',    'user',    'Demo User',     '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'user'),
     
-
-    INSERT INTO disposals (user_id, category_id, disposal_weight, disposal_points, recorded_by) VALUES
-    (3, 1, 2.50, 13, 2), (3, 2, 1.20, 12, 2),
-    (4, 1, 6.00, 30, 2), (4, 2, 4.50, 45, 2), (4, 3, 2.00, 30, 2),
-    (5, 2, 3.00, 30, 2), (5, 3, 1.50, 23, 2),
-    (6, 1, 4.00, 20, 2), (6, 3, 3.00, 45, 2),
-    (7, 1, 1.00,  5, 2);
+INSERT INTO disposals (user_id, category_id, disposal_weight, disposal_points, recorded_by) VALUES
+    (3, 1, 2.50, 25, 2), (3, 1, 1.20, 12, 2),
+    (4, 1, 6.00, 60, 2), (4, 1, 4.50, 45, 2),
+    (5, 1, 3.00, 30, 2), (5, 1, 1.50, 15, 2),
+    (6, 1, 4.00, 40, 2), (6, 1, 3.00, 30, 2),
+    (7, 1, 1.00, 10, 2);
