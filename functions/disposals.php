@@ -77,3 +77,15 @@ function getLeaderboard($pdo, $limit = 10)
 
     return $limit > 0 ? array_slice($rows, 0, $limit) : $rows;
 }
+
+function getUserSummary($pdo, $userId)
+{
+    $board = getLeaderboard($pdo, 0);
+    foreach ($board as $row) {
+        if ((int) $row['user_id'] === (int) $userId) {
+            $row['total_users'] = count($board);
+            return $row;
+        }
+    }
+    return null;
+}
