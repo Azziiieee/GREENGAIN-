@@ -54,3 +54,11 @@ function checkSessionTimeout()
         }
     }
 }
+
+$_SESSION['last_activity'] = time();
+
+    // Keep the database session fresh
+    if (isset($_SESSION['session_id'])) {
+        $stmt = $pdo->prepare("UPDATE user_sessions SET session_last_activity = NOW() WHERE session_id = ?");
+        $stmt->execute([$_SESSION['session_id']]);
+    }
