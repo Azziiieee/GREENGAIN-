@@ -6,7 +6,7 @@ function e($value)
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-// Flash message (replaces the JS alert used in IT30B)
+// Flash message
 function flash($message, $type = 'success')
 {
     $_SESSION['flash'] = ['message' => $message, 'type' => $type];

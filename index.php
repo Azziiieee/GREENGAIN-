@@ -46,16 +46,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="login-wrap">
     <div class="card login-card p-4">
         <div class="text-center mb-3">
-            <div style="font-size:2.5rem">&#9851;</div>
             <h3 class="mb-0 text-success fw-bold">GreenGain</h3>
-            <small class="text-muted">Trash Management Reward System</small>
+            <small class="text-muted">Plastic Management Reward System</small>
         </div>
 
         <?php if (isset($_GET['timeout'])): ?>
             <div class="alert alert-warning">Your session timed out. Please sign in again.</div>
         <?php endif; ?>
-        <?php if (isset($_GET['registered'])): ?>
-            <div class="alert alert-success">Account created. You can sign in now.</div>
+        <?php
+        $oauthErrors = [
+            'oauth'   => 'Google sign-in failed. Please try again.',
+            'session' => 'This account is already signed in on another device.',
+            'config'  => 'Google sign-in is not set up yet. Check the .env file and run composer install.',
+        ];
+        if (isset($oauthErrors[$_GET['error'] ?? ''])): ?>
+            <div class="alert alert-danger"><?= e($oauthErrors[$_GET['error']]) ?></div>
         <?php endif; ?>
         <?php if ($error !== ''): ?>
             <div class="alert alert-danger"><?= e($error) ?></div>
@@ -70,12 +75,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="password" name="password" class="form-control mb-3" required>
 
             <button type="submit" class="btn btn-gg w-100">Sign In</button>
-        </form>
+       
 
-        <div class="text-center mt-3 small">
-            <a href="register.php">Create an account</a> &middot;
-            <a href="leaderboard.php">View leaderboard</a>
-        </div>
+        
     </div>
 </div>
 </body>
