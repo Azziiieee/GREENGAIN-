@@ -11,3 +11,16 @@ function loginUser($pdo, $login, $password)
     ");
     $stmt->execute([':email' => $login, ':username' => $login]);
     $user = $stmt->fetch();
+
+    if (!$user || empty($user['user_password']) || !password_verify($password, $user['user_password'])) {
+        return false;
+    }
+
+    if (hasActiveSession($pdo, $user['user_id'])) {
+        return 'active_session';
+    }
+
+    startLoginSession($pdo, $user);
+
+    return true;
+}
