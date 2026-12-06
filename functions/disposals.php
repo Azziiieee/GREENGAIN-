@@ -27,3 +27,53 @@ function getCategories($pdo)
 
     $points = (int) round($weight * $category['category_points_per_kg']);
 
+$stmt = $pdo->prepare("
+        INSERT INTO disposals (user_id, category_id, disposal_weight, disposal_points, recorded_by)
+        VALUES (?,?,?,?,?)
+    ");
+    $stmt->execute([$userId, $categoryId, $weight, $points, $recordedBy]);
+
+    return [true, "Recorded {$weight} kg of {$category['category_name']} (+{$points} points)."];
+
+
+function voidDisposal($pdo, $disposalId)
+{
+    $stmt = $pdo->prepare("
+        UPDATE disposals SET disposal_status = 'voided'
+        WHERE disposal_id = ? AND disposal_status = 'valid'
+    ");
+    $stmt->execute([$disposalId]);
+    return $stmt->rowCount() > 0;
+}
+
+function getLeaderboard($pdo, $limit = 10)
+{
+    $limit = max(0, (int) $limit);
+
+    $rows = $pdo->query("
+        SELECT
+            u.user_id,
+            u.user_username,
+            u.user_fullname,
+            COALESCE(SUM(d.disposal_points), 0) AS total_points,
+            COALESCE(SUM(d.disposal_weight), 0) AS plastic_kg
+        FROM users u
+        LEFT JOIN disposals d ON d.user_id = u.user_id AND d.disposal_status = 'valid'
+        WHERE u.user_role = 'user'
+        GROUP BY u.user_id, u.user_username, u.user_fullname
+        ORDER BY total_points DESC, u.user_username ASC
+    ")->fetchAll();
+
+     $rank = 0;
+    $prev = null;
+    foreach ($rows as $i => &$row) {
+        if ($row['total_points'] !== $prev) {
+            $rank = $i + 1;
+            $prev = $row['total_points'];
+        }
+        $row['rank'] = $rank;
+    }
+    unset($row);
+
+    return $limit > 0 ? array_slice($rows, 0, $limit) : $rows;
+}
