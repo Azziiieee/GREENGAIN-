@@ -1,10 +1,11 @@
 -- GreenGain: Trash Management Reward System
 -- Run this file once in phpMyAdmin (Import) or: mysql -u root -p < greengain.sql
 
-CREATE DATABASE IF NOT EXISTS greengain
+CREATE DATABASE IF NOT EXISTS IT64
     DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
-USE greengain;
+USE IT64;     
+
 
 DROP TABLE IF EXISTS disposals;
 DROP TABLE IF EXISTS waste_categories;
@@ -18,13 +19,18 @@ CREATE TABLE users (
     user_email     VARCHAR(100) NOT NULL,
     user_username  VARCHAR(30)  NOT NULL,
     user_fullname  VARCHAR(100) NOT NULL,
-    user_password  VARCHAR(255) NOT NULL,
+    user_password  VARCHAR(255) NULL,
+    user_google_id VARCHAR(255) NULL,
     user_role      ENUM('admin','manager','user') NOT NULL DEFAULT 'user',
+    user_auth_provider ENUM('local','google') NOT NULL DEFAULT 'local',
+    user_avatar_url VARCHAR(255) NULL,
     user_created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     user_updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE KEY uq_user_email (user_email),
-    UNIQUE KEY uq_user_username (user_username)
+    UNIQUE KEY uq_user_username (user_username),
+    UNIQUE KEY uq_user_google_id (user_google_id)
 ) ENGINE=InnoDB;
+
 
 -- ACTIVITY LOGS (from IT34B)
 CREATE TABLE activity_logs (
@@ -86,11 +92,15 @@ INSERT INTO waste_categories (category_name, category_points_per_kg) VALUES
 INSERT INTO users (user_email, user_username, user_fullname, user_password, user_role) VALUES
     ('admin@greengain.test',   'admin',   'System Admin',  '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'admin'),
     ('manager@greengain.test', 'manager', 'Collection Manager', '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'manager'),
-    ('user@greengain.test',    'user',    'Demo User',     '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'user'),
+    ('user@greengain.test',    'user',    'Demo User',     '$2y$10$M21b3nfoxJCLOmfIGTgbw.5uYGE5r4rG9jmmEAs9VtTBBlG6jBIly', 'user');
     
-INSERT INTO disposals (user_id, category_id, disposal_weight, disposal_points, recorded_by) VALUES
-    (3, 1, 2.50, 25, 2), (3, 1, 1.20, 12, 2),
-    (4, 1, 6.00, 60, 2), (4, 1, 4.50, 45, 2),
-    (5, 1, 3.00, 30, 2), (5, 1, 1.50, 15, 2),
-    (6, 1, 4.00, 40, 2), (6, 1, 3.00, 30, 2),
-    (7, 1, 1.00, 10, 2);
+INSERT INTO disposals (user_id, category_id, disposal_weight, disposal_points, recorded_by)
+SELECT u.user_id,
+       (SELECT category_id FROM waste_categories WHERE category_name = 'Plastic'),
+       v.kg, v.pts,
+       (SELECT user_id FROM users WHERE user_username = 'manager')
+FROM (
+    SELECT 'user' AS uname, 2.50 AS kg, 25 AS pts
+    UNION ALL SELECT 'user', 1.20, 12
+) v
+INNER JOIN users u ON u.user_username = v.uname;

@@ -1,0 +1,13 @@
+<?php
+
+
+function loginUser($pdo, $login, $password)
+{
+    $stmt = $pdo->prepare("
+        SELECT user_id, user_email, user_username, user_fullname, user_password, user_role, user_avatar_url
+        FROM users
+        WHERE user_email = :email OR user_username = :username
+        LIMIT 1
+    ");
+    $stmt->execute([':email' => $login, ':username' => $login]);
+    $user = $stmt->fetch();
