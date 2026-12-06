@@ -1,7 +1,7 @@
 <?php
-// Tracks login time, 
+// Database sessions  Tracks login time, logout time and duration.
 
-// Session timeout (1800 = 30 minutes)
+//  (1800 = 30 minutes)
 define('SESSION_TIMEOUT', 1800);
 
 function startUserSession($pdo)
@@ -35,6 +35,22 @@ function endUserSession($pdo)
     return $stmt->execute(['session_id' => $_SESSION['session_id']]);
 }
 
+
+function hasActiveSession($pdo, $user_id)
+{
+    $stmt = $pdo->prepare("
+        SELECT session_id
+        FROM user_sessions
+        WHERE user_id = :user_id
+          AND session_end IS NULL
+          AND session_last_activity > (NOW() - INTERVAL " . SESSION_TIMEOUT . " SECOND)
+        LIMIT 1
+    ");
+    $stmt->execute(['user_id' => $user_id]);
+
+    return (bool) $stmt->fetchColumn();
+}
+
 function checkSessionTimeout()
 {
     global $pdo;
@@ -53,12 +69,12 @@ function checkSessionTimeout()
             exit;
         }
     }
-}
 
-$_SESSION['last_activity'] = time();
+    $_SESSION['last_activity'] = time();
 
     // Keep the database session fresh
     if (isset($_SESSION['session_id'])) {
         $stmt = $pdo->prepare("UPDATE user_sessions SET session_last_activity = NOW() WHERE session_id = ?");
         $stmt->execute([$_SESSION['session_id']]);
     }
+}

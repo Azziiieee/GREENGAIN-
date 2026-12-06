@@ -1,12 +1,17 @@
 <?php
-
+// Waste disposal logic
 
 define('MAX_WEIGHT_PER_RECORD', 100); // kg
 
 function getCategories($pdo)
 {
     return $pdo->query("SELECT * FROM waste_categories ORDER BY category_id")->fetchAll();
+}
 
+function recordDisposal($pdo, $userId, $categoryId, $weight, $recordedBy)
+{
+    if ($userId <= 0 || $categoryId <= 0) {
+        return [false, 'Please choose a user and a waste type.'];
     }
     if ($weight <= 0 || $weight > MAX_WEIGHT_PER_RECORD) {
         return [false, 'Weight must be more than 0 and not more than ' . MAX_WEIGHT_PER_RECORD . ' kg.'];
@@ -27,14 +32,14 @@ function getCategories($pdo)
 
     $points = (int) round($weight * $category['category_points_per_kg']);
 
-$stmt = $pdo->prepare("
+    $stmt = $pdo->prepare("
         INSERT INTO disposals (user_id, category_id, disposal_weight, disposal_points, recorded_by)
         VALUES (?,?,?,?,?)
     ");
     $stmt->execute([$userId, $categoryId, $weight, $points, $recordedBy]);
 
     return [true, "Recorded {$weight} kg of {$category['category_name']} (+{$points} points)."];
-
+}
 
 function voidDisposal($pdo, $disposalId)
 {
@@ -46,6 +51,8 @@ function voidDisposal($pdo, $disposalId)
     return $stmt->rowCount() > 0;
 }
 
+// Live leaderboard: users ranked by total points (only valid records count).
+// $limit = 0 means show everyone.
 function getLeaderboard($pdo, $limit = 10)
 {
     $limit = max(0, (int) $limit);
@@ -64,7 +71,8 @@ function getLeaderboard($pdo, $limit = 10)
         ORDER BY total_points DESC, u.user_username ASC
     ")->fetchAll();
 
-     $rank = 0;
+    // Rank numbers (same points = same rank)
+    $rank = 0;
     $prev = null;
     foreach ($rows as $i => &$row) {
         if ($row['total_points'] !== $prev) {
