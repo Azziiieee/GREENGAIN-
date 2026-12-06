@@ -47,3 +47,20 @@ function requireLogin()
     }
     checkSessionTimeout();
 }
+
+// RBAC: Role-Based Access Control
+
+function requireRole($roles)
+{
+    requireLogin();
+
+    if (!in_array($_SESSION['user_role'], (array) $roles, true)) {
+        http_response_code(403);
+        die('Access denied.');
+    }
+}
+
+function isLoggedIn()
+{
+    return isset($_SESSION['user_id']);
+}
