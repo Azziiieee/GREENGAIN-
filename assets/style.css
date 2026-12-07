@@ -1,0 +1,6 @@
+
+
+.btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; font-weight:500; }
+.btn-google:hover { background:#f8f9fa; color:#202124; border-color:#c6c9cc; }
+.btn-google .g-mark { display:inline-block; width:20px; height:20px; line-height:20px; border-radius:50%;
+  background:#4285f4; color:#fff; font-weight:700; font-size:.8rem; margin-right:.4rem; }
