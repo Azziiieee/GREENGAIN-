@@ -8,7 +8,7 @@ USE IT64;
 
 
 DROP TABLE IF EXISTS disposals;
-DROP TABLE IF EXISTS waste_categories;
+
 DROP TABLE IF EXISTS user_sessions;
 DROP TABLE IF EXISTS activity_logs;
 DROP TABLE IF EXISTS users;
