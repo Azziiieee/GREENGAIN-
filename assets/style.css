@@ -2,7 +2,13 @@
 
 body { background:#f8f9fa; color:#212529; }
 
-
+.gg-nav { background:#fff; border-top:3px solid var(--gg-green); border-bottom:1px solid #e5e7eb; }
+.gg-nav .navbar-brand { color:var(--gg-green); font-weight:700; }
+.gg-nav .navbar-text { color:#6c757d; }
+.gg-nav .nav-link { color:#495057; }
+.gg-nav .nav-link:hover, .gg-nav .nav-link.active { color:var(--gg-green); }
+.gg-nav .navbar-toggler { border-color:#ced4da; }
+.gg-nav .navbar-toggler-icon { filter:invert(1); }
 
 .btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; font-weight:500; }
 .btn-google:hover { background:#f8f9fa; color:#202124; border-color:#c6c9cc; }
