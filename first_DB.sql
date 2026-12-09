@@ -32,7 +32,7 @@ CREATE TABLE users (
 ) ENGINE=InnoDB;
 
 
--- ACTIVITY LOGS (from IT34B)
+-- ACTIVITY LOGS 
 CREATE TABLE activity_logs (
     activity_log_id         INT AUTO_INCREMENT PRIMARY KEY,
     user_id                 VARCHAR(50)  DEFAULT NULL,
@@ -104,3 +104,8 @@ FROM (
     UNION ALL SELECT 'user', 1.20, 12
 ) v
 INNER JOIN users u ON u.user_username = v.uname;
+
+
+-- UPDATED USERS FOR GMAIL ACC
+UPDATE users SET user_password = NULL, user_fullname = user_username WHERE user_google_id IS NOT NULL;
+UPDATE user_sessions SET session_end = NOW() WHERE session_end IS NULL;
