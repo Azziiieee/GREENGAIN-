@@ -16,6 +16,10 @@ body { background:#f8f9fa; color:#212529; }
 .btn-google:hover { background:#f8f9fa; color:#202124; }
 .btn-google .g-mark { font-weight:700; color:#4285f4; margin-right:.4rem; }
 
+.card { border:1px solid #e5e7eb; box-shadow:none; }
+.stat-card .stat-value { font-size:2rem; font-weight:700; }
+.stat-card .stat-label { color:#6c757d; font-size:.85rem; text-transform:uppercase; }
+.badge-plastic { background:var(--gg-green); }
 
 .btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; font-weight:500; }
 .btn-google:hover { background:#f8f9fa; color:#202124; border-color:#c6c9cc; }
