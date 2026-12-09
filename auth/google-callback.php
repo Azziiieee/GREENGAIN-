@@ -33,7 +33,7 @@ try {
 
     $googleId = $payload['sub'];
     $email    = $payload['email'];
-    $name     = $payload['name'] ?? 'google_user';
+    $name     = $payload['name'] ?? 'Google User';
     $avatar   = $payload['picture'] ?? null;
 
     // 4. Find existing user or link local account
@@ -46,26 +46,11 @@ try {
         $stmt = $pdo->prepare('SELECT * FROM users WHERE user_email = ? LIMIT 1');
         $stmt->execute([$email]);
         if ($user = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            
-            // Prepare the default password just in case
+            // Link the Google ID to the existing local account
+            $pdo->prepare('UPDATE users SET user_google_id = ?, user_auth_provider = ?, user_avatar_url = ? WHERE user_id = ?')
+                ->execute([$googleId, 'google', $avatar, $user['user_id']]);
 
-            $defaultPassword = password_hash('password123', PASSWORD_DEFAULT);
-            
-            // If the existing user has no password, we update it alongside the Google ID
-
-            if (empty($user['user_password'])) {
-                $pdo->prepare('UPDATE users SET user_google_id = ?, user_auth_provider = ?, user_avatar_url = ?, user_password = ? WHERE user_id = ?')
-                    ->execute([$googleId, 'google', $avatar, $defaultPassword, $user['user_id']]);
-                
-                // Update the $user array in memory so the session gets the new password
-
-                $user['user_password'] = $defaultPassword;
-            } else {
-                // They already have a password, just link the Google ID
-
-                $pdo->prepare('UPDATE users SET user_google_id = ?, user_auth_provider = ?, user_avatar_url = ? WHERE user_id = ?')
-                    ->execute([$googleId, 'google', $avatar, $user['user_id']]);
-            }
+            $user['user_avatar_url'] = $avatar;
         }
     }
 
@@ -82,55 +67,42 @@ try {
             $username = $base . $i;
         }
 
-        // Add default password hashed with BCRYPT
-
-        $defaultPassword = password_hash('password123', PASSWORD_DEFAULT);
-        
+        // Password is NULL: Google-only accounts cannot use the password login form
         $pdo->prepare(
-            'INSERT INTO users (user_email, user_username, user_password, user_google_id, user_auth_provider, user_avatar_url, user_role)
-             VALUES (?, ?, ?, ?, ?, ?, ?)'
-        )->execute([$email, $username, $defaultPassword, $googleId, 'google', $avatar, 'user']);
+            'INSERT INTO users (user_email, user_username, user_fullname, user_password, user_google_id, user_auth_provider, user_avatar_url, user_role)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        )->execute([$email, $username, $name, null, $googleId, 'google', $avatar, 'user']);
 
         $stmt = $pdo->prepare('SELECT * FROM users WHERE user_id = ?');
         $stmt->execute([$pdo->lastInsertId()]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    if (!$user) throw new Exception('Failed to create user');
+    if (!$user) {
+        throw new Exception('Failed to create user');
+    }
 
     // 6. Check for existing active session (Single Device Login)
 
-    if (hasActiveUserSession($pdo, $user['user_id'])) {
-        throw new Exception('This account is already logged in on another device.');
+    if (hasActiveSession($pdo, $user['user_id'])) {
+        logActivity($pdo, $user['user_id'], $user['user_email'], 'login_blocked_active_session', 'failed');
+        header('Location: ' . BASE_URL . '/index.php?error=session');
+        exit;
     }
 
-    // 7. Log the user in
+    // 7. Log the user in (sets all session variables and creates the DB session record)
 
-    $_SESSION['user_id']       = (int)$user['user_id'];
-    $_SESSION['user_email']    = $user['user_email'];
-    $_SESSION['user_username'] = $user['user_username'];
-    $_SESSION['user_role']     = $user['user_role'];
-    
-    session_regenerate_id(true);
+    startLoginSession($pdo, $user);
 
-    // 8. Create database session record
+    logActivity($pdo, $_SESSION['user_id'], $_SESSION['user_email'], 'login', 'success');
 
-    $_SESSION['session_id'] = startUserSession($pdo);
-
-    logActivity($pdo, $_SESSION['user_id'], $_SESSION['user_email'], 'login', 'success_google');
-
-    // 9. Redirect to the dashboard
+    // 8. Redirect to the dashboard
 
     header('Location: ' . BASE_URL . '/app/' . $_SESSION['user_role'] . '/index.php');
     exit;
 
 } catch (Throwable $e) {
-    // TEMPORARY DEBUGGING: Show error on screen instead of redirecting.
-
-    echo "<h1>OAuth Error</h1>";
-    echo "<p>" . htmlspecialchars($e->getMessage()) . "</p>";
-    echo "<pre>" . htmlspecialchars($e->getTraceAsString()) . "</pre>";
+    error_log('OAuth error: ' . $e->getMessage());
+    header('Location: ' . BASE_URL . '/index.php?error=oauth');
     exit;
 }
-
-?>
