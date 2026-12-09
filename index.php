@@ -37,15 +37,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=2.0">
     <title>Sign In | GreenGain</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/style.css">
+    <div class="d-flex justify-content-center align-items-center min-vh-100">
 </head>
 <body>
 <div class="login-wrap">
-    <div class="card login-card p-4">
-        <div class="text-center mb-3">
+    <div class="card login-card p-5">
+        <div class="text-center mb-4">
             <h3 class="mb-0 text-success fw-bold">GreenGain</h3>
             <small class="text-muted">Plastic Management Reward System</small>
         </div>
@@ -53,7 +54,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php if (isset($_GET['timeout'])): ?>
             <div class="alert alert-warning">Your session timed out. Please sign in again.</div>
         <?php endif; ?>
-        <?php
+        <?php 
+
+        
         $oauthErrors = [
             'oauth'   => 'Google sign-in failed. Please try again.',
             'session' => 'This account is already signed in on another device.',
@@ -68,17 +71,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="POST">
             <?= csrfField() ?>
+
             <label class="form-label">Username or Email</label>
             <input type="text" name="login" class="form-control mb-3" value="<?= e($_POST['login'] ?? '') ?>" required autofocus>
-
+    
             <label class="form-label">Password</label>
             <input type="password" name="password" class="form-control mb-3" required>
 
-            <button type="submit" class="btn btn-gg w-100">Sign In</button>
-       
-
-        
-    </div>
-</div>
+            <button type="submit" class="btn btn-gg w-500">Sign In</button>
+   
+</form>
+   
 </body>
 </html>
