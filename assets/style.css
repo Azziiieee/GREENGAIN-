@@ -10,6 +10,13 @@ body { background:#f8f9fa; color:#212529; }
 .gg-nav .navbar-toggler { border-color:#ced4da; }
 .gg-nav .navbar-toggler-icon { filter:invert(1); }
 
+.btn-gg { background:var(--gg-green); color:#fff; border:0; }
+.btn-gg:hover { background:#256628; color:#fff; }
+.btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; }
+.btn-google:hover { background:#f8f9fa; color:#202124; }
+.btn-google .g-mark { font-weight:700; color:#4285f4; margin-right:.4rem; }
+
+
 .btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; font-weight:500; }
 .btn-google:hover { background:#f8f9fa; color:#202124; border-color:#c6c9cc; }
 .btn-google .g-mark { display:inline-block; width:20px; height:20px; line-height:20px; border-radius:50%;
