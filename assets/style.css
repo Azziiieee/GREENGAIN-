@@ -21,6 +21,12 @@ body { background:#f8f9fa; color:#212529; }
 .stat-card .stat-label { color:#6c757d; font-size:.85rem; text-transform:uppercase; }
 .badge-plastic { background:var(--gg-green); }
 
+.rank-1 td:first-child, .rank-2 td:first-child, .rank-3 td:first-child { font-weight:700; }
+tr.me { background:var(--gg-light) !important; font-weight:600; }
+.live-dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--gg-green); animation:pulse 1.5s infinite; }
+@keyframes pulse { 0%{opacity:1} 50%{opacity:.25} 100%{opacity:1} }
+
+
 .btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; font-weight:500; }
 .btn-google:hover { background:#f8f9fa; color:#202124; border-color:#c6c9cc; }
 .btn-google .g-mark { display:inline-block; width:20px; height:20px; line-height:20px; border-radius:50%;
