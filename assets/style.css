@@ -1,4 +1,33 @@
+:root { --gg-green:#2e7d32; --gg-light:#eef6ee; }
 
+body { background:#f8f9fa; color:#212529; }
+
+.gg-nav { background:#fff; border-top:3px solid var(--gg-green); border-bottom:1px solid #e5e7eb; }
+.gg-nav .navbar-brand { color:var(--gg-green); font-weight:700; }
+.gg-nav .navbar-text { color:#6c757d; }
+.gg-nav .nav-link { color:#495057; }
+.gg-nav .nav-link:hover, .gg-nav .nav-link.active { color:var(--gg-green); }
+.gg-nav .navbar-toggler { border-color:#ced4da; }
+.gg-nav .navbar-toggler-icon { filter:invert(1); }
+
+.btn-gg { background:var(--gg-green); color:#fff; border:0; }
+.btn-gg:hover { background:#256628; color:#fff; }
+.btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; }
+.btn-google:hover { background:#f8f9fa; color:#202124; }
+.btn-google .g-mark { font-weight:700; color:#4285f4; margin-right:.4rem; }
+
+.card { border:1px solid #e5e7eb; box-shadow:none; }
+.stat-card .stat-value { font-size:2rem; font-weight:700; }
+.stat-card .stat-label { color:#6c757d; font-size:.85rem; text-transform:uppercase; }
+.badge-plastic { background:var(--gg-green); }
+
+.rank-1 td:first-child, .rank-2 td:first-child, .rank-3 td:first-child { font-weight:700; }
+tr.me { background:var(--gg-light) !important; font-weight:600; }
+.live-dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--gg-green); animation:pulse 1.5s infinite; }
+@keyframes pulse { 0%{opacity:1} 50%{opacity:.25} 100%{opacity:1} }
+
+.login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; background:#f8f9fa; padding:1rem; }
+.login-card { width:100%; max-width:420px; }
 
 .btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; font-weight:500; }
 .btn-google:hover { background:#f8f9fa; color:#202124; border-color:#c6c9cc; }
