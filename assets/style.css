@@ -1,3 +1,7 @@
+:root { --gg-green:#2e7d32; --gg-light:#eef6ee; }
+
+body { background:#f8f9fa; color:#212529; }
+
 
 
 .btn-google { background:#fff; color:#3c4043; border:1px solid #dadce0; font-weight:500; }
